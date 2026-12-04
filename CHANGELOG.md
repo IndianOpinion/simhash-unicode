@@ -8,6 +8,12 @@ that alters fingerprints for the same text and settings bumps
 
 ## [Unreleased]
 
+### Changed
+
+- README: the Composer install adds a `vcs` repository entry (with
+  `no-api`, so no GitHub token is needed) until the Packagist listing is
+  live. (#4)
+
 ## [0.1.0] - 2026-11-11
 
 ### Added

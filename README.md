@@ -9,11 +9,14 @@ This project came out of the work on indianopinion.org and is written from scrat
 
 ## Install
 
-With Composer:
+With Composer: the package is not on Packagist yet; the listing is pending. Until it is, tell Composer where the repository is, then require it:
 
 ```sh
+composer config repositories.simhash-unicode '{"type": "vcs", "url": "https://github.com/IndianOpinion/simhash-unicode", "no-api": true}'
 composer require indianopinion/simhash-unicode
 ```
+
+`"no-api": true` makes Composer read the repository with plain git instead of the GitHub API, so it works without a GitHub token. Without it, anonymous installs fail once GitHub's limit of 60 API calls an hour is used up. Once the package is on Packagist, `composer require indianopinion/simhash-unicode` alone will do, and the repository entry can be removed.
 
 Without Composer, download a release and require one file. It registers an autoloader for this package only:
 
