@@ -8,6 +8,13 @@ that alters fingerprints for the same text and settings bumps
 
 ## [Unreleased]
 
+### Changed
+
+- Tests use `#[DataProvider]` attributes instead of doc-comment
+  `@dataProvider` tags, so the suite runs without deprecations on PHPUnit 11
+  and keeps its data-provider cases on PHPUnit 12. A new test fails if
+  doc-comment metadata comes back. No change to the library. (#6)
+
 ## [0.1.0] - 2026-11-11
 
 ### Added
