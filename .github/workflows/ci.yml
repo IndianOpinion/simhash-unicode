@@ -55,7 +55,12 @@ jobs:
       - name: Coding standard
         run: vendor/bin/phpcs
 
+      # PHPStan reads extension classes from the PHP that runs it, so on the
+      # job without intl it reports the guarded Normalizer calls as unknown
+      # classes. The source is the same in every job, and the three intl
+      # jobs analyse it with the symbols known.
       - name: Static analysis
+        if: ${{ !contains(matrix.extensions, ':intl') }}
         run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
 
       - name: Tests
