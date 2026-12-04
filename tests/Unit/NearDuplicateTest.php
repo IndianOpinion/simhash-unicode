@@ -13,6 +13,7 @@ use IndianOpinion\Simhash\StopWords;
 use IndianOpinion\Simhash\Tests\Support\Corpus;
 use IndianOpinion\Simhash\Tests\Support\Md5Hasher;
 use IndianOpinion\Simhash\Tests\Support\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * T44 (B53), T45 (B54), plus the fixture pair file.
@@ -50,9 +51,7 @@ final class NearDuplicateTest extends TestCase
         yield 'over 64' => [65];
     }
 
-    /**
-     * @dataProvider badThresholds
-     */
+    #[DataProvider('badThresholds')]
     public function testInvalidThreshold(int $t): void
     {
         $this->expectException(ConfigException::class);

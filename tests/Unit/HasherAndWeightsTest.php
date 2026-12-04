@@ -12,6 +12,7 @@ use IndianOpinion\Simhash\Tests\Support\FixedHasher;
 use IndianOpinion\Simhash\Tests\Support\Md5Hasher;
 use IndianOpinion\Simhash\Tests\Support\TestCase;
 use IndianOpinion\Simhash\Xxh64Hasher;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * T37 (B39, B42), T38 (B40 via the Hasher interface), T39 (B41), T40 (B44, B45).
@@ -118,9 +119,7 @@ final class HasherAndWeightsTest extends TestCase
         yield 'infinite' => [INF];
     }
 
-    /**
-     * @dataProvider badWeights
-     */
+    #[DataProvider('badWeights')]
     public function testBadWeightInMapRejected(float $w): void
     {
         $this->expectException(ConfigException::class);
@@ -128,9 +127,7 @@ final class HasherAndWeightsTest extends TestCase
         new Config(weights: ['monsoon' => $w]);
     }
 
-    /**
-     * @dataProvider badWeights
-     */
+    #[DataProvider('badWeights')]
     public function testBadWeightFromCallbackRejected(float $w): void
     {
         $s = new Simhash(new Config(weights: static fn (): float => $w, weightsId: 'bad'));

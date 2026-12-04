@@ -9,6 +9,7 @@ use IndianOpinion\Simhash\MatchResult;
 use IndianOpinion\Simhash\Simhash;
 use IndianOpinion\Simhash\Tests\Support\FixedHasher;
 use IndianOpinion\Simhash\Tests\Support\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * T27 (B28), T28 (B29), T29 (B30), T30 (B31, B65).
@@ -28,9 +29,7 @@ final class EmptyAndSignalTest extends TestCase
         yield 'invisible only' => ["\u{200B}\u{00AD}\u{FEFF}\u{2060}"];
     }
 
-    /**
-     * @dataProvider emptyInputs
-     */
+    #[DataProvider('emptyInputs')]
     public function testEmptyFingerprints(string $text): void
     {
         $fp = (new Simhash())->hash($text);

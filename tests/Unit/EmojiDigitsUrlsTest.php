@@ -8,6 +8,7 @@ use IndianOpinion\Simhash\Config;
 use IndianOpinion\Simhash\Tokenizer;
 use IndianOpinion\Simhash\Tests\Support\Corpus;
 use IndianOpinion\Simhash\Tests\Support\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * T16 (B16), T17 (B17), T18 (B18).
@@ -61,12 +62,12 @@ final class EmojiDigitsUrlsTest extends TestCase
     }
 
     /**
-     * @dataProvider digitCases
      * @param list<string> $fold
      * @param list<string> $keep
      * @param list<string> $drop
      * @param list<string> $mask
      */
+    #[DataProvider('digitCases')]
     public function testDigitModes(string $text, array $fold, array $keep, array $drop, array $mask): void
     {
         self::assertSame($fold, self::tokens($text));

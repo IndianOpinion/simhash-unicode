@@ -9,6 +9,7 @@ use IndianOpinion\Simhash\Simhash;
 use IndianOpinion\Simhash\TextNormalizer;
 use IndianOpinion\Simhash\Tests\Support\Corpus;
 use IndianOpinion\Simhash\Tests\Support\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * T57 (section 8, adversarial input) and T58 (section 9, loose performance
@@ -33,9 +34,7 @@ final class RobustnessTest extends TestCase
         yield 'apostrophes' => [str_repeat("a'", 2048)];
     }
 
-    /**
-     * @dataProvider hostile
-     */
+    #[DataProvider('hostile')]
     public function testHostileInputFinishesInBudget(string $text): void
     {
         $s = new Simhash();
@@ -89,9 +88,8 @@ final class RobustnessTest extends TestCase
     /**
      * Inputs near the largest allowed cap must stay linear: a quadratic step
      * here took minutes before.
-     *
-     * @dataProvider hostileLarge
      */
+    #[DataProvider('hostileLarge')]
     public function testHostileInputAtLargeCapFinishesInBudget(string $text): void
     {
         $s = new Simhash(new Config(maxInputBytes: 1048576, scrub: true));
