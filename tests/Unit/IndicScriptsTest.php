@@ -10,6 +10,7 @@ use IndianOpinion\Simhash\Simhash;
 use IndianOpinion\Simhash\Tests\Support\Corpus;
 use IndianOpinion\Simhash\Tests\Support\TestCase;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * T5 to T12 and T21: Indic scripts, marks, chillu, grapheme n-grams.
@@ -69,9 +70,7 @@ final class IndicScriptsTest extends TestCase
         yield 'odia' => [Corpus::text('or-04'), 4];
     }
 
-    /**
-     * @dataProvider wordCounts
-     */
+    #[DataProvider('wordCounts')]
     public function testTokenCountEqualsWordCount(string $text, int $words): void
     {
         $fp = (new Simhash())->hash($text);

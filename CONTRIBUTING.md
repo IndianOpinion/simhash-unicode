@@ -34,6 +34,9 @@ needs a test that fails before the change and passes after it.
   characters.
 - Typed exceptions that implement `SimhashException`. Never fail silently,
   never use `@`, `eval` or shell calls.
+- Test metadata goes in PHPUnit attributes, for example
+  `#[DataProvider('cases')]`, never in doc-comment tags such as
+  `@dataProvider`: PHPUnit 12 ignores those. A test enforces this.
 - Prose in British spelling, short sentences, plain words. No em dashes.
 
 ## Golden fingerprints
