@@ -9,6 +9,7 @@ use IndianOpinion\Simhash\Fingerprint;
 use IndianOpinion\Simhash\MatchResult;
 use IndianOpinion\Simhash\Simhash;
 use IndianOpinion\Simhash\Tests\Support\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * T42 (B47 to B51), T43 (B52).
@@ -28,9 +29,7 @@ final class RepresentationTest extends TestCase
         yield 'mixed' => ['0123456789abcdef', 0x0123456789ABCDEF, '81985529216486895'];
     }
 
-    /**
-     * @dataProvider values
-     */
+    #[DataProvider('values')]
     public function testRoundTrips(string $hex, int $int, string $unsigned): void
     {
         $fp = Fingerprint::fromHex($hex);
@@ -65,9 +64,7 @@ final class RepresentationTest extends TestCase
         yield 'empty' => [''];
     }
 
-    /**
-     * @dataProvider badHex
-     */
+    #[DataProvider('badHex')]
     public function testBadHexRejected(string $hex): void
     {
         $this->expectException(InvalidInputException::class);
@@ -89,9 +86,7 @@ final class RepresentationTest extends TestCase
         yield 'twenty-one digits' => ['100000000000000000000'];
     }
 
-    /**
-     * @dataProvider badUnsigned
-     */
+    #[DataProvider('badUnsigned')]
     public function testBadUnsignedRejected(string $value): void
     {
         $this->expectException(InvalidInputException::class);
